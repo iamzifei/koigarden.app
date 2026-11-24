@@ -1,0 +1,30 @@
+# Koi Garden
+
+> Koi Garden (锦鲤庭) is an iPhone app: a living, photoreal koi pond under a cherry blossom garden. It is made for iPhone Duo held half open (the garden stands on the upper screen, the pond lies flat on the lower one) and runs on any iPhone with iOS 27.1 or later, including iPhone 18. Free with a small ad; a one-time purchase removes the ad and unlocks everything. No subscription, no account.
+
+What the app does:
+- Touch the water to make ripples; hold to scatter food and the koi gather to eat.
+- A koi book: a new koi arrives every second day you visit, eleven varieties in all (Kohaku, Ogon, Showa, Platinum, Yamabuki, Tancho, Asagi, Shusui, Chagoi, Shiro Utsuri, Goshiki). You name them; they grow on the days you feed them.
+- Guided breathing drawn as a ring of light on the water: calm 4-6, box breathing (4-4-4-4) and 4-7-8 for sleep, with a haptic at every turn.
+- Five soundscapes (garden, breeze, leaves, birdsong, rain) that keep playing with the screen locked, a sleep timer, a desk clock and widgets.
+- Privacy: the optional microphone only listens for a breath toward the screen, analysed on the phone, never recorded or sent.
+
+## App
+
+- [Koi Garden home](https://koigarden.app/): what the app is, screenshots on iPhone Duo, pricing and FAQ
+- [Koi Garden on iPhone Duo](https://koigarden.app/iphone-duo): how each fold works and how it runs on iPhone 18 and other iPhones
+- [中文首页](https://koigarden.app/zh): the home page in Simplified Chinese
+
+## Free tools and guides
+
+- [4-7-8 breathing](https://koigarden.app/4-7-8-breathing): guided timer in the browser and step-by-step instructions
+- [Box breathing](https://koigarden.app/box-breathing): guided 4-4-4-4 timer, how to do it, easier and harder versions
+- [Breathing exercises for sleep and anxiety](https://koigarden.app/breathing-exercises): calm 4-6, box and 4-7-8 compared, with a timer
+- [Rain sounds for sleeping](https://koigarden.app/rain-sounds-for-sleep): free, ad-free rain loop with a sleep timer and black screen mode
+- [Koi fish types](https://koigarden.app/koi-fish-types): eleven koi varieties, what their names mean, and what koi symbolise
+
+## Help and policies
+
+- [Support](https://koigarden.app/support): restoring a purchase, the microphone, iPhone Duo setup, contact (support@orris.ai)
+- [Privacy](https://koigarden.app/privacy)
+- [Terms](https://koigarden.app/terms)

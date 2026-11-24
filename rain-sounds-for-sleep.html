@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rain Sounds for Sleep — Free, No Ads, Sleep Timer</title>
-<meta name="description" content="Rain sounds for sleeping, free with no ads: gentle rain on a koi pond or rain with soft piano, a seamless loop and a sleep timer that fades out.">
+<title>Rain Sounds for Sleeping: Free, No Ads, Black Screen and Timer</title>
+<meta name="description" content="Rain sounds for sleeping, free with no ads: gentle rain on a koi pond or rain with piano, a black screen mode, a seamless loop and a sleep timer that fades out.">
 <link rel="canonical" href="https://koigarden.app/rain-sounds-for-sleep">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rain sounds for sleep — free, no ads">
@@ -18,10 +18,11 @@
 <link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebPage","name":"Rain Sounds for Sleep — Free, No Ads, With a Sleep Timer","url":"https://koigarden.app/rain-sounds-for-sleep","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Koi Garden","url":"https://koigarden.app/"}},
+{"@type":"WebPage","name":"Rain Sounds for Sleeping: Free, No Ads, Black Screen and Timer","dateModified":"2026-11-24","url":"https://koigarden.app/rain-sounds-for-sleep","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Koi Garden","url":"https://koigarden.app/"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Are these rain sounds really free with no ads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both tracks play in your browser with no ads, no sign-up and no limit."}},
 {"@type":"Question","name":"Will the rain keep playing with my phone locked?","acceptedAnswer":{"@type":"Answer","text":"Browsers usually pause sound when the phone locks or the tab is in the background. For rain that keeps playing with the screen locked, use the Koi Garden app."}},
+{"@type":"Question","name":"Is there a black screen mode?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Black screen while the rain plays: the page turns fully black and asks your phone to keep the screen awake so the sound does not stop. Tap anywhere to come back."}},
 {"@type":"Question","name":"How does the sleep timer work?","acceptedAnswer":{"@type":"Answer","text":"Pick 15, 30 or 60 minutes. The rain plays at your volume until the last minute, then fades to silence."}}
 ]}]}
 </script>
@@ -38,8 +39,8 @@
 
 <main id="main" class="narrow">
   <header class="page-head">
-    <h1>Rain sounds for sleep</h1>
-    <p>Free, with no ads and no sign-up. Press play, set a timer, and let the rain fade out as you fall asleep.</p>
+    <h1>Rain sounds for sleeping</h1>
+    <p>Free, with no ads and no sign-up. Press play, set a timer, turn the screen black, and let the rain fade out as you fall asleep.</p>
   </header>
 
   <section class="tool" aria-label="Rain player">
@@ -55,8 +56,10 @@
       <button type="button" data-min="30" aria-pressed="false">30 min</button>
       <button type="button" data-min="60" aria-pressed="false">60 min</button>
     </div>
+    <button type="button" class="link-btn" id="dark">Black screen</button>
     <p class="count" id="status" aria-live="polite">Ready</p>
   </section>
+  <div class="blackout" id="blackout" role="button" aria-label="Leave black screen"><p>Tap to leave the black screen</p></div>
 
   <article class="prose">
     <h2>About these sounds</h2>
@@ -67,12 +70,14 @@
     <ul>
       <li>Keep the volume low, just above the noises you want to cover.</li>
       <li>Use the timer so the sound stops once you are asleep.</li>
-      <li>Pair it with a few rounds of <a href="/4-7-8-breathing">4-7-8 breathing</a> once the lights are off.</li>
+      <li>Press <strong>Black screen</strong> so the light does not keep you awake. The page asks your phone to stay awake, so the rain keeps playing; on an OLED screen black uses very little battery.</li>
+      <li>Pair it with a few rounds of <a href="/4-7-8-breathing">4-7-8 breathing</a> or one of the other <a href="/breathing-exercises">breathing exercises for sleep</a> once the lights are off.</li>
     </ul>
 
     <h2>Questions</h2>
     <details><summary>Are these really free with no ads?</summary><p>Yes. Both tracks play in your browser with no ads, no sign-up and no limit.</p></details>
     <details><summary>Will the rain keep playing with my phone locked?</summary><p>Browsers usually pause sound when the phone locks or the tab goes to the background. For rain that keeps playing with the screen locked, use the Koi Garden app.</p></details>
+    <details><summary>Is there a black screen mode?</summary><p>Yes. Press Black screen while the rain plays: the page turns fully black and asks your phone to keep the screen awake so the sound does not stop. Tap anywhere to come back.</p></details>
     <details><summary>How does the sleep timer work?</summary><p>Pick 15, 30 or 60 minutes. The rain plays at your volume until the last minute, then fades to silence.</p></details>
 
     <div class="app-card">
@@ -87,7 +92,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Koi Garden</span>
-    <a href="/">Home</a><a href="/support">Support</a><a href="/privacy">Privacy</a>
+    <a href="/">Home</a><a href="/iphone-duo">iPhone Duo</a><a href="/breathing-exercises">Breathing exercises</a><a href="/4-7-8-breathing">4-7-8 breathing</a><a href="/box-breathing">Box breathing</a><a href="/rain-sounds-for-sleep">Rain sounds</a><a href="/koi-fish-types">Koi fish types</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
   </div>
 </footer>
 
@@ -159,6 +164,25 @@
       if (playing) { gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.2); armTimer(); }
     });
   });
+  // Black screen: a full-screen black layer, plus a Screen Wake Lock so the
+  // phone does not sleep (which would pause the audio in most browsers).
+  var dark = document.getElementById("dark"), blackout = document.getElementById("blackout"), lock = null;
+  function wake() {
+    if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then(function (l) { lock = l; }).catch(function () {});
+  }
+  dark.addEventListener("click", function () {
+    if (!playing) start();
+    blackout.classList.add("on");
+    wake();
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+  });
+  blackout.addEventListener("click", function () {
+    blackout.classList.remove("on");
+    if (lock) { lock.release().catch(function () {}); lock = null; }
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+  });
+  // The lock is dropped when the tab is hidden; take it again on return.
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && blackout.classList.contains("on")) wake(); });
 })();
 </script>
 </body>

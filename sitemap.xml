@@ -2,12 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://koigarden.app/</loc><lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://koigarden.app/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://koigarden.app/zh"/></url>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://koigarden.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://koigarden.app/"/></url>
   <url><loc>https://koigarden.app/zh</loc><lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://koigarden.app/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://koigarden.app/zh"/></url>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://koigarden.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://koigarden.app/"/></url>
+  <url><loc>https://koigarden.app/iphone-duo</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://koigarden.app/breathing-exercises</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://koigarden.app/4-7-8-breathing</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://koigarden.app/box-breathing</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://koigarden.app/rain-sounds-for-sleep</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://koigarden.app/koi-fish-types</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://koigarden.app/support</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://koigarden.app/privacy</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://koigarden.app/terms</loc><lastmod>2026-11-24</lastmod></url>
