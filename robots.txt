@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://koigarden.vercel.app/sitemap.xml
+Sitemap: https://koigarden.app/sitemap.xml
