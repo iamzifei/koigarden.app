@@ -3,7 +3,7 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 "Noto Serif SC","Songti SC",Georgia,serif}
 a{color:var(--accent)}
-.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#000 url(hero.jpg) center/cover}
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#000 url(img/hero-poster.jpg) center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55) 45%,rgba(0,0,0,.85))}
 .hero .in{position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.6);padding:32px 20px;max-width:760px;margin:0 auto;width:100%;color:#fff}
 .hero img{width:72px;height:72px;border-radius:16px;display:block;margin-bottom:12px}
@@ -15,3 +15,5 @@ nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}nav a{color:#fff;opacit
 .lang{margin-top:40px;padding-top:20px;border-top:1px solid var(--card)}
 footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
 .hero p,.hero h1{color:#fff}
+.legal-nav{max-width:760px;margin:0 auto;padding:20px 20px 0}.legal-nav a{text-decoration:none}
+.lang h2.h1{font-weight:400;letter-spacing:.06em;margin:0 0 6px;font-size:clamp(30px,6vw,46px)}

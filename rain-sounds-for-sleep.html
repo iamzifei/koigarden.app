@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rain Sounds for Sleep — Free, No Ads, Sleep Timer</title>
+<meta name="description" content="Rain sounds for sleeping, free with no ads: gentle rain on a koi pond or rain with soft piano, a seamless loop and a sleep timer that fades out.">
+<link rel="canonical" href="https://koigarden.vercel.app/rain-sounds-for-sleep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rain sounds for sleep — free, no ads">
+<meta property="og:description" content="Gentle rain on a koi pond, a seamless loop and a sleep timer. No ads, no sign-up.">
+<meta property="og:url" content="https://koigarden.vercel.app/rain-sounds-for-sleep">
+<meta property="og:image" content="https://koigarden.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1210">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Rain Sounds for Sleep — Free, No Ads, With a Sleep Timer","url":"https://koigarden.vercel.app/rain-sounds-for-sleep","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Koi Garden","url":"https://koigarden.vercel.app/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are these rain sounds really free with no ads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both tracks play in your browser with no ads, no sign-up and no limit."}},
+{"@type":"Question","name":"Will the rain keep playing with my phone locked?","acceptedAnswer":{"@type":"Answer","text":"Browsers usually pause sound when the phone locks or the tab is in the background. For rain that keeps playing with the screen locked, use the Koi Garden app."}},
+{"@type":"Question","name":"How does the sleep timer work?","acceptedAnswer":{"@type":"Answer","text":"Pick 15, 30 or 60 minutes. The rain plays at your volume until the last minute, then fades to silence."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav solid" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.png" alt="" width="36" height="36">Koi Garden</a>
+    <a class="link" href="/4-7-8-breathing">4-7-8 breathing</a>
+    <a class="link" href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+  </div>
+</nav>
+
+<main id="main" class="narrow">
+  <header class="page-head">
+    <h1>Rain sounds for sleep</h1>
+    <p>Free, with no ads and no sign-up. Press play, set a timer, and let the rain fade out as you fall asleep.</p>
+  </header>
+
+  <section class="tool" aria-label="Rain player">
+    <div class="seg" role="group" aria-label="Sound">
+      <button type="button" data-track="/media/rain-pond.m4a" aria-pressed="true">Rain on the pond</button>
+      <button type="button" data-track="/media/rain-piano.m4a" aria-pressed="false">Rain with soft piano</button>
+    </div>
+    <button type="button" class="cta" id="play">Play</button>
+    <label class="inline" for="vol">Volume <input class="vol" id="vol" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+    <div class="seg" role="group" aria-label="Sleep timer">
+      <button type="button" data-min="0" aria-pressed="true">No timer</button>
+      <button type="button" data-min="15" aria-pressed="false">15 min</button>
+      <button type="button" data-min="30" aria-pressed="false">30 min</button>
+      <button type="button" data-min="60" aria-pressed="false">60 min</button>
+    </div>
+    <p class="count" id="status" aria-live="polite">Ready</p>
+  </section>
+
+  <article class="prose">
+    <h2>About these sounds</h2>
+    <p><strong>Rain on the pond</strong> is pure rain with no music: thousands of small drops landing on still water, over a soft wash of distant rain. It is built from a physical model of how a falling drop makes water ring, the same one Koi Garden uses for its water sounds, and loops every minute without a seam.</p>
+    <p><strong>Rain with soft piano</strong> is the rain soundscape from the Koi Garden app: rain with a slow, warm piano underneath, for when pure rain feels too plain.</p>
+
+    <h2>Tips for sleeping with rain sounds</h2>
+    <ul>
+      <li>Keep the volume low, just above the noises you want to cover.</li>
+      <li>Use the timer so the sound stops once you are asleep.</li>
+      <li>Pair it with a few rounds of <a href="/4-7-8-breathing">4-7-8 breathing</a> once the lights are off.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <details><summary>Are these really free with no ads?</summary><p>Yes. Both tracks play in your browser with no ads, no sign-up and no limit.</p></details>
+    <details><summary>Will the rain keep playing with my phone locked?</summary><p>Browsers usually pause sound when the phone locks or the tab goes to the background. For rain that keeps playing with the screen locked, use the Koi Garden app.</p></details>
+    <details><summary>How does the sleep timer work?</summary><p>Pick 15, 30 or 60 minutes. The rain plays at your volume until the last minute, then fades to silence.</p></details>
+
+    <div class="app-card">
+      <img src="/icon.png" alt="" width="72" height="72">
+      <div>
+        <p><strong>Rain that keeps playing with the screen locked.</strong> Koi Garden for iPhone has rain, garden, breeze, leaves and birdsong, a sleep timer that dims the screen with the sound, and a living koi pond to look at. <a href="/">See Koi Garden →</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Koi Garden</span>
+    <a href="/">Home</a><a href="/support">Support</a><a href="/privacy">Privacy</a>
+  </div>
+</footer>
+
+<script>
+// Gapless rain player: Web Audio buffer loop (an <audio loop> leaves a gap on
+// Safari), one gain node for volume and the sleep-timer fade.
+(function () {
+  var ctx = null, gain = null, src = null, buffers = {}, track = "/media/rain-pond.m4a";
+  var playing = false, timerMin = 0, endsAt = 0, tick = 0;
+  var play = document.getElementById("play"), vol = document.getElementById("vol"), status = document.getElementById("status");
+
+  function ensure() {
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); gain = ctx.createGain(); gain.connect(ctx.destination); }
+    if (ctx.state === "suspended") ctx.resume();
+  }
+  function load(url) {
+    if (buffers[url]) return Promise.resolve(buffers[url]);
+    status.textContent = "Loading…";
+    return fetch(url).then(function (r) { return r.arrayBuffer(); })
+      .then(function (a) { return new Promise(function (ok, no) { ctx.decodeAudioData(a, ok, no); }); })
+      .then(function (b) { buffers[url] = b; return b; });
+  }
+  function level() { return Number(vol.value); }
+  function start() {
+    ensure();
+    load(track).then(function (b) {
+      if (src) { try { src.stop(); } catch (e) {} }
+      src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.connect(gain);
+      gain.gain.cancelScheduledValues(ctx.currentTime);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(level(), ctx.currentTime + 1.5);
+      src.start();
+      playing = true; play.textContent = "Pause"; armTimer();
+    }).catch(function () { status.textContent = "The sound couldn't load. Check your connection and try again."; });
+  }
+  function stop(msg) {
+    if (src) { try { src.stop(); } catch (e) {} src = null; }
+    playing = false; play.textContent = "Play"; clearInterval(tick); status.textContent = msg || "Paused";
+  }
+  function armTimer() {
+    clearInterval(tick);
+    endsAt = timerMin ? Date.now() + timerMin * 60000 : 0;
+    update();
+    tick = setInterval(update, 1000);
+  }
+  function update() {
+    if (!playing) return;
+    if (!endsAt) { status.textContent = "Playing"; return; }
+    var left = (endsAt - Date.now()) / 1000;
+    if (left <= 0) { stop("Timer ended. Sleep well."); return; }
+    var f = Math.min(1, left / 60);
+    gain.gain.setTargetAtTime(level() * f, ctx.currentTime, 0.5);
+    var m = Math.floor(left / 60), s = Math.floor(left % 60);
+    status.textContent = "Fades out in " + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  play.addEventListener("click", function () { playing ? stop() : start(); });
+  vol.addEventListener("input", function () { if (gain) gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.1); });
+  document.querySelectorAll("[data-track]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      track = b.getAttribute("data-track");
+      document.querySelectorAll("[data-track]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      if (playing) start();
+    });
+  });
+  document.querySelectorAll("[data-min]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      timerMin = Number(b.getAttribute("data-min"));
+      document.querySelectorAll("[data-min]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      if (playing) { gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.2); armTimer(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
