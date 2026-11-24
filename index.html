@@ -35,18 +35,20 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/icon.png" alt="" width="36" height="36">Koi Garden</a>
+    <a class="brand" href="/"><img src="/img/icon-192.webp" alt="" width="36" height="36">Koi Garden</a>
     <a class="link" href="/4-7-8-breathing">4-7-8 breathing</a>
     <a class="link" href="/rain-sounds-for-sleep">Rain sounds</a>
-    <a class="link" href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    <a class="link lang-link" href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
   </div>
 </nav>
 
 <header class="hero">
-  <img class="poster" src="/img/hero-poster.jpg" alt="" width="1280" height="858">
-  <video autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="metadata" poster="/img/hero-poster.jpg" aria-hidden="true">
-    <source src="/media/garden-loop.mp4" type="video/mp4">
-  </video>
+  <picture>
+    <source media="(max-aspect-ratio: 3/4)" srcset="/img/hero-portrait.webp" type="image/webp">
+    <source srcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w" sizes="100vw" type="image/webp">
+    <img class="poster" src="/img/hero-poster.jpg" alt="" width="1280" height="858" fetchpriority="high" decoding="async">
+  </picture>
+  <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" aria-hidden="true" data-src="/media/garden-loop.mp4" data-hero></video>
   <div class="wrap">
     <h1>A living koi pond<br>on your iPhone.</h1>
     <p class="lead">Cherry blossoms above, real-looking koi below. Touch the water, feed the fish, breathe with the pond, fall asleep to rain.</p>
@@ -64,7 +66,7 @@
         <h2>Tap, and the koi come to see.</h2>
         <p class="body">Ripples spread and bend the light on the stones. Hold your finger down to scatter food and watch them gather. Breathe toward the screen and petals fall into the pond.</p>
       </div>
-      <video class="device reveal" autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-touch.jpg" aria-label="Koi Garden on a half-folded iPhone Duo: taps make ripples and the koi come to feed" width="960" height="842"><source src="/media/duo-touch.mp4" type="video/mp4"></video>
+      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-touch-960.webp" aria-label="Koi Garden on a half-folded iPhone Duo: taps make ripples and the koi come to feed" width="960" height="842" data-src="/media/duo-touch-720.mp4"></video>
     </div>
   </section>
 
@@ -74,7 +76,7 @@
         <h2>They grow on the days you feed them.</h2>
         <p class="body">Name every fish in your koi book. Every second day you visit, a new one swims in: from Kohaku and golden Ogon to rare Tancho, Asagi and Goshiki. Eleven varieties in all.</p>
       </div>
-      <img class="device reveal" src="/img/duo-koi.jpg" alt="The koi book on iPhone Duo: named koi and rare varieties still to arrive" width="960" height="842" loading="lazy">
+      <img class="device reveal" src="/img/duo-koi-960.webp" srcset="/img/duo-koi-480.webp 480w, /img/duo-koi-960.webp 960w" sizes="(max-width: 600px) 92vw, 560px" alt="The koi book on iPhone Duo: named koi and rare varieties still to arrive" width="960" height="842" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -85,7 +87,7 @@
         <p class="body">Calm (in 4, out 6), Focus (box breathing) and Sleep (the 4-7-8 method). A wave crosses the water with each breath and a soft cue marks every turn, so you can close your eyes.</p>
         <a href="/4-7-8-breathing">Try 4-7-8 breathing in your browser →</a>
       </div>
-      <video class="device reveal" autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-breathe.jpg" aria-label="Guided breathing on iPhone Duo: a ring of light grows and shrinks on the koi pond" width="960" height="842"><source src="/media/duo-breathe.mp4" type="video/mp4"></video>
+      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-breathe-960.webp" aria-label="Guided breathing on iPhone Duo: a ring of light grows and shrinks on the koi pond" width="960" height="842" data-src="/media/duo-breathe-720.mp4"></video>
     </div>
   </section>
 
@@ -96,7 +98,7 @@
         <p class="body">Garden, breeze, rustling leaves, birdsong and rain keep playing with the screen locked. Set a sleep timer and the sound and the light fade away together.</p>
         <a href="/rain-sounds-for-sleep">Listen to rain sounds for sleep, free and without ads →</a>
       </div>
-      <img class="device reveal" src="/img/duo-sounds.jpg" alt="Sound panel on iPhone Duo: five soundscapes, a desk clock switch and a sleep timer" width="960" height="842" loading="lazy">
+      <img class="device reveal" src="/img/duo-sounds-960.webp" srcset="/img/duo-sounds-480.webp 480w, /img/duo-sounds-960.webp 960w" sizes="(max-width: 600px) 92vw, 560px" alt="Sound panel on iPhone Duo: five soundscapes, a desk clock switch and a sleep timer" width="960" height="842" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -106,13 +108,13 @@
         <h2>Fold it halfway. The garden stands, the pond lies flat.</h2>
         <p class="body">On iPhone Duo the two screens meet at the crease as one courtyard, with a quiet clock in the garden for your desk or nightstand. On any other iPhone the garden fades into the pond on one screen, and the Duo's outer screen shows just the water.</p>
       </div>
-      <img class="device reveal" src="/img/duo-scene.jpg" alt="iPhone Duo half open on a desk: garden and clock on the upper screen, koi pond on the lower screen" width="960" height="842" loading="lazy">
+      <img class="device reveal" src="/img/duo-scene-960.webp" srcset="/img/duo-scene-480.webp 480w, /img/duo-scene-960.webp 960w" sizes="(max-width: 600px) 92vw, 560px" alt="iPhone Duo half open on a desk: garden and clock on the upper screen, koi pond on the lower screen" width="960" height="842" loading="lazy" decoding="async">
     </div>
   </section>
 
   <section class="closing" id="get">
     <div class="narrow reveal">
-      <img src="/icon.png" alt="Koi Garden app icon" width="96" height="96">
+      <img src="/img/icon-192.webp" alt="Koi Garden app icon" width="96" height="96">
       <h2>Free, or yours forever.</h2>
       <p>Free with a small ad beneath the pond. One purchase removes the ad and unlocks every sound, the rare koi and every breathing rhythm. No subscription.</p>
       <span class="cta" role="link" aria-disabled="true">Coming soon on the App Store</span>

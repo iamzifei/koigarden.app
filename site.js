@@ -15,15 +15,31 @@
     items.forEach(function (el) { ro.observe(el); });
   }
 
-  // Every video (hero and the device demos) plays muted only while in view.
-  var videos = document.querySelectorAll("video");
-  videos.forEach(function (video) {
-    if (reduce) { video.removeAttribute("autoplay"); video.pause(); return; }
-    if (!io) { video.play().catch(function () {}); return; }
+  // Videos never load with the page. A video gets its source the first time it
+  // scrolls into view and plays only while visible; the hero video waits until
+  // the page has finished loading (its poster image is the first paint). With
+  // Reduce Motion or Save-Data the posters stay and no video is fetched.
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var videos = document.querySelectorAll("video[data-src]");
+  if (reduce || saveData || !io) return;
+  function start(video) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) video.play().catch(function () {}); else video.pause();
+        if (e.isIntersecting) {
+          if (!video.src) { video.src = video.getAttribute("data-src"); }
+          video.play().catch(function () {});
+        } else if (video.src) {
+          video.pause();
+        }
       });
-    }, { threshold: 0.2 }).observe(video);
+    }, { threshold: 0.2, rootMargin: "200px 0px" }).observe(video);
+  }
+  videos.forEach(function (video) {
+    if (video.hasAttribute("data-hero")) {
+      var go = function () { start(video); };
+      if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+    } else {
+      start(video);
+    }
   });
 })();
