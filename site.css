@@ -35,7 +35,7 @@ img,video{display:block;max-width:100%}
 .hero h1{font-size:clamp(44px,7vw,96px);line-height:1.02;max-width:900px;color:#fff}
 .hero p.lead{font-size:clamp(18px,2vw,24px);line-height:1.5;color:#dfe4e0;max-width:640px}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--sakura));color:#1a1510;font-size:17px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:var(--serif)}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--sakura));color:#1a1510;font-size:17px;line-height:1.3;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:var(--serif)}
 .cta:hover{color:#1a1510;filter:brightness(1.05)}
 .cta[aria-disabled="true"]{cursor:default}
 .small{font-size:15px;color:var(--muted-on-ink)}
@@ -97,9 +97,10 @@ label.inline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
 .nw{white-space:nowrap}
 
 /* reveal on scroll (motion has a cause: it plays as a section enters) */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease-out,transform .7s ease-out}
-.reveal.in{opacity:1;transform:none}
+/* Hidden only once JS is running (html.js), so nothing stays invisible without it. */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease-out,transform .7s ease-out}
+.js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{transform:none;transition:opacity .4s linear}
+  .js .reveal{transform:none;transition:opacity .4s linear}
 }
