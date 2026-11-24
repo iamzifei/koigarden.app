@@ -4,9 +4,9 @@
 
 What the app does:
 - Touch the water to make ripples; hold to scatter food and the koi gather to eat.
-- A koi book: a new koi arrives every second day you visit, eleven varieties in all (Kohaku, Ogon, Showa, Platinum, Yamabuki, Tancho, Asagi, Shusui, Chagoi, Shiro Utsuri, Goshiki). You name them; they grow on the days you feed them.
-- Guided breathing drawn as a ring of light on the water: calm 4-6, box breathing (4-4-4-4) and 4-7-8 for sleep, with a haptic at every turn.
-- Five soundscapes (garden, breeze, leaves, birdsong, rain) that keep playing with the screen locked, a sleep timer, a desk clock and widgets.
+- A koi book: a new koi arrives every second day you visit, eleven varieties in all (Kohaku, Ogon, Showa, Platinum, Yamabuki free; Tancho, Asagi, Shusui, Chagoi, Shiro Utsuri, Goshiki with the unlock). You name them; they grow on the days you feed them.
+- Guided breathing drawn as a ring of light on the water: calm 4-6 (free), box breathing (4-4-4-4) and 4-7-8 for sleep (with the unlock), with a haptic at every turn.
+- Five soundscapes (garden free; breeze, leaves, birdsong and rain with the unlock) that keep playing with the screen locked, a sleep timer, a desk clock and widgets.
 - Privacy: the optional microphone only listens for a breath toward the screen, analysed on the phone, never recorded or sent.
 
 ## App

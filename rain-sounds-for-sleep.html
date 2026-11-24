@@ -59,7 +59,7 @@
     <button type="button" class="link-btn" id="dark">Black screen</button>
     <p class="count" id="status" aria-live="polite">Ready</p>
   </section>
-  <div class="blackout" id="blackout" role="button" aria-label="Leave black screen"><p>Tap to leave the black screen</p></div>
+  <div class="blackout" id="blackout" role="button" tabindex="0" aria-label="Leave black screen"><p>Tap to leave the black screen</p></div>
 
   <article class="prose">
     <h2>About these sounds</h2>
@@ -83,7 +83,7 @@
     <div class="app-card">
       <img src="/img/icon-192.webp" alt="" width="72" height="72">
       <div>
-        <p><strong>Rain that keeps playing with the screen locked.</strong> Koi Garden for iPhone has rain, garden, breeze, leaves and birdsong, a sleep timer that dims the screen with the sound, and a living koi pond to look at. <a href="/">See Koi Garden →</a></p>
+        <p><strong>Rain that keeps playing with the screen locked.</strong> Koi Garden for iPhone has rain, garden, breeze, leaves and birdsong, a sleep timer that dims the screen with the sound, and a living koi pond to look at. The garden soundscape is free; rain and the others come with the one-time unlock. <a href="/">See Koi Garden →</a></p>
       </div>
     </div>
   </article>
@@ -131,6 +131,7 @@
   function stop(msg) {
     if (src) { try { src.stop(); } catch (e) {} src = null; }
     playing = false; play.textContent = "Play"; clearInterval(tick); status.textContent = msg || "Paused";
+    leaveDark();   // no sound left, so let the screen sleep again
   }
   function armTimer() {
     clearInterval(tick);
@@ -173,14 +174,17 @@
   dark.addEventListener("click", function () {
     if (!playing) start();
     blackout.classList.add("on");
+    blackout.focus();
     wake();
     if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
   });
-  blackout.addEventListener("click", function () {
+  function leaveDark() {
     blackout.classList.remove("on");
     if (lock) { lock.release().catch(function () {}); lock = null; }
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
-  });
+  }
+  blackout.addEventListener("click", leaveDark);
+  blackout.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); leaveDark(); } });
   // The lock is dropped when the tab is hidden; take it again on return.
   document.addEventListener("visibilitychange", function () { if (!document.hidden && blackout.classList.contains("on")) wake(); });
 })();

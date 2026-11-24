@@ -65,6 +65,10 @@
 
   start.addEventListener("click", function () {
     if (running) { stop("Stopped"); return; }
+    if (chime.checked) {
+      // iOS only lets audio start inside a user gesture: make the context here.
+      try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch (e) {}
+    }
     running = true; start.textContent = "Stop"; t0 = performance.now();
     raf = requestAnimationFrame(frame);
   });
@@ -76,5 +80,10 @@
     });
   });
   document.addEventListener("visibilitychange", function () { if (document.hidden && running) stop("Paused"); });
+  // Ticking the tone box is also a user gesture: unlock audio for iOS there too.
+  chime.addEventListener("change", function () {
+    if (!chime.checked) return;
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch (e) {}
+  });
   paint(0);
 })();

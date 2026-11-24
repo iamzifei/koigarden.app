@@ -122,5 +122,5 @@ label.inline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
 /* Rain page: black screen while the rain plays. */
 .blackout{position:fixed;inset:0;background:#000;z-index:50;display:none;cursor:pointer}
 .blackout.on{display:block}
-.blackout p{position:absolute;bottom:24px;width:100%;text-align:center;color:#333;font-size:14px}
+.blackout p{position:absolute;bottom:24px;width:100%;text-align:center;color:#777;font-size:14px}
 .link-btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--paper);font:16px var(--serif);cursor:pointer}
