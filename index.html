@@ -15,11 +15,11 @@
 <meta property="og:url" content="https://koigarden.app/">
 <meta property="og:image" content="https://koigarden.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1210">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/home.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"Koi Garden","alternateName":"锦鲤庭","downloadUrl":"https://apps.apple.com/app/id6838545360","installUrl":"https://apps.apple.com/app/id6838545360","url":"https://koigarden.app/","inLanguage":["en","zh-Hans"]},
@@ -32,116 +32,132 @@
 ]}]}
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/img/icon-192.webp" alt="" width="36" height="36">Koi Garden</a>
-    <a class="link" href="/4-7-8-breathing">4-7-8 breathing</a>
-    <a class="link" href="/rain-sounds-for-sleep">Rain sounds</a>
-    <a class="link lang-link" href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+<nav class="gnav" aria-label="Main">
+  <div class="in">
+    <a class="brand" href="/"><img src="/img/icon-192.webp" alt="" width="24" height="24">Koi Garden</a>
+    <a class="l" href="#koi">Koi</a>
+    <a class="l" href="/breathing-exercises">Breathe</a>
+    <a class="l" href="/rain-sounds-for-sleep">Sleep</a>
+    <a class="l" href="/iphone-duo">iPhone Duo</a>
+    <a class="l lang" href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    <a class="get" href="https://apps.apple.com/app/id6838545360">Get</a>
   </div>
 </nav>
 
 <header class="hero">
-  <picture>
-    <source media="(max-aspect-ratio: 3/4)" srcset="/img/hero-portrait.webp" type="image/webp">
-    <source srcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w" sizes="100vw" type="image/webp">
-    <img class="poster" src="/img/hero-poster.jpg" alt="" width="1280" height="858" fetchpriority="high" decoding="async">
-  </picture>
-  <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" aria-hidden="true" data-src="/media/garden-loop.mp4" data-hero></video>
-  <div class="wrap">
-    <h1>A living koi pond<br>on your iPhone.</h1>
-    <p class="lead">Cherry blossoms above, real-looking koi below. Touch the water, feed the fish, breathe with the pond, fall asleep to rain.</p>
-    <div class="cta-row">
-      <a class="cta" href="https://apps.apple.com/app/id6838545360">Download on the App Store</a>
-      <span class="small">Free · iPhone and iPhone Duo</span>
-    </div>
+  <div class="media">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="/img/hero-portrait.webp" type="image/webp">
+      <source srcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w" sizes="100vw" type="image/webp">
+      <img src="/img/hero-poster.jpg" alt="" width="1280" height="858" fetchpriority="high" decoding="async">
+    </picture>
+    <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" aria-hidden="true" data-src="/media/garden-loop.mp4" data-hero></video>
+  </div>
+  <div class="shade"></div>
+  <div class="dim"></div>
+  <div class="copy">
+    <p class="name">Koi Garden</p>
+    <h1>A living koi pond.</h1>
+    <p class="sub">Cherry blossoms above. Lifelike koi below.<br>Touch the water, breathe with it, fall asleep to rain.</p>
+  </div>
+  <div class="act">
+    <a class="cta" href="https://apps.apple.com/app/id6838545360">Download on the App Store</a>
+    <p class="fine">Free · iPhone and iPhone Duo · iOS 27.1 or later</p>
   </div>
 </header>
 
 <main id="main">
-  <section class="feature">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>Tap, and the koi come to see.</h2>
-        <p class="body">Ripples spread and bend the light on the stones. Hold your finger down to scatter food and watch them gather. Breathe toward the screen and petals fall into the pond.</p>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-touch-960.webp" aria-label="Koi Garden on a half-folded iPhone Duo: taps make ripples and the koi come to feed" width="960" height="720" data-src="/media/duo-touch-720.mp4"></video>
+  <section class="statement" aria-label="What it feels like">
+    <p data-words>Touch the water and the koi come to see. Hold to scatter food and they gather. Breathe toward the screen and the petals fall. Every ripple bends the light on the stones.</p>
+  </section>
+
+  <section class="duo center" id="duo">
+    <p class="eyebrow rise">Made for iPhone Duo</p>
+    <h2 class="headline rise">Fold it halfway.</h2>
+    <p class="lead rise">The garden stands up, the pond lies flat on your desk, and the two meet at the crease as one courtyard.</p>
+    <div class="stage">
+      <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-scene-960.webp" width="960" height="720" data-src="/media/duo-scene-720.mp4" aria-label="iPhone Duo half open on a desk: the cherry blossom garden on the upper screen, the koi pond on the lower screen"></video>
+    </div>
+    <p class="note rise">On every other iPhone, the garden flows into the pond on one screen. <a href="/iphone-duo">How it works on iPhone Duo</a></p>
+  </section>
+
+  <section class="koi center" id="koi">
+    <h2 class="headline rise">Eleven koi.<br>Every one yours to name.</h2>
+    <p class="lead rise">A new koi swims in every second day you visit, and each one grows on the days you feed it.</p>
+    <ul>
+      <li class="rise"><img src="/img/koi/kohaku-420.webp" srcset="/img/koi/kohaku-420.webp 420w, /img/koi/kohaku-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Kohaku koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Kohaku</span><span class="d">White with red</span></li>
+      <li class="rise"><img src="/img/koi/ogon-420.webp" srcset="/img/koi/ogon-420.webp 420w, /img/koi/ogon-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Ogon koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Ogon</span><span class="d">Metallic gold</span></li>
+      <li class="rise"><img src="/img/koi/showa-420.webp" srcset="/img/koi/showa-420.webp 420w, /img/koi/showa-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Showa koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Showa</span><span class="d">Black, red and white</span></li>
+      <li class="rise"><img src="/img/koi/platinum-420.webp" srcset="/img/koi/platinum-420.webp 420w, /img/koi/platinum-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Platinum koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Platinum</span><span class="d">Metallic white</span></li>
+      <li class="rise"><img src="/img/koi/yamabuki-420.webp" srcset="/img/koi/yamabuki-420.webp 420w, /img/koi/yamabuki-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Yamabuki koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Yamabuki</span><span class="d">Kerria yellow</span></li>
+      <li class="rise"><img src="/img/koi/tancho-420.webp" srcset="/img/koi/tancho-420.webp 420w, /img/koi/tancho-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Tancho koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Tancho</span><span class="d">A single red crown</span></li>
+      <li class="rise"><img src="/img/koi/asagi-420.webp" srcset="/img/koi/asagi-420.webp 420w, /img/koi/asagi-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Asagi koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Asagi</span><span class="d">Blue net of scales</span></li>
+      <li class="rise"><img src="/img/koi/shusui-420.webp" srcset="/img/koi/shusui-420.webp 420w, /img/koi/shusui-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Shusui koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Shusui</span><span class="d">Blue mirror scales</span></li>
+      <li class="rise"><img src="/img/koi/chagoi-420.webp" srcset="/img/koi/chagoi-420.webp 420w, /img/koi/chagoi-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Chagoi koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Chagoi</span><span class="d">Tea brown</span></li>
+      <li class="rise"><img src="/img/koi/utsuri-420.webp" srcset="/img/koi/utsuri-420.webp 420w, /img/koi/utsuri-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Shiro Utsuri koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Shiro Utsuri</span><span class="d">Ink and snow</span></li>
+      <li class="rise"><img src="/img/koi/goshiki-420.webp" srcset="/img/koi/goshiki-420.webp 420w, /img/koi/goshiki-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="Goshiki koi seen from above" width="420" height="185" loading="lazy" decoding="async"><span class="n">Goshiki</span><span class="d">Five colours</span></li>
+    </ul>
+    <p class="lead rise" style="margin-top:40px;font-size:17px"><a href="/koi-fish-types">Meet the eleven koi varieties</a></p>
+  </section>
+
+  <section class="calm" id="calm">
+    <h2 class="headline center rise">Calm, in three ways.</h2>
+    <div class="tiles">
+      <article class="tile rise">
+        <div class="t"><p class="k">Touch</p><h3>The koi come to your finger.</h3></div>
+        <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/tile-touch.webp" width="560" height="652" data-src="/media/tile-touch.mp4" aria-label="Taps make ripples on the pond and the koi swim over"></video>
+      </article>
+      <article class="tile rise" id="breathe">
+        <div class="t"><p class="k">Breathe</p><h3>4-7-8, box breathing, or a calm 4-6.</h3><a class="more" href="/4-7-8-breathing">Try 4-7-8 in your browser</a></div>
+        <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/tile-breathe.webp" width="560" height="652" data-src="/media/tile-breathe.mp4" aria-label="A ring of light grows and shrinks on the pond to guide each breath"></video>
+      </article>
+      <article class="tile rise" id="sleep">
+        <div class="t"><p class="k">Sleep</p><h3>Rain on the pond, then quiet.</h3><a class="more" href="/rain-sounds-for-sleep">Listen to rain sounds</a></div>
+        <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/tile-sounds.webp" width="560" height="652" data-src="/media/tile-sounds.mp4" aria-label="The sound panel: garden, breeze, leaves, birdsong and rain, with a sleep timer"></video>
+      </article>
     </div>
   </section>
 
-  <section class="feature light flip">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>They grow on the days you feed them.</h2>
-        <p class="body">Name every fish in your koi book. Every second day you visit, a new one swims in: from Kohaku and golden Ogon to rare Tancho, Asagi and Goshiki. Eleven varieties in all.</p>
-        <a href="/koi-fish-types">Meet the eleven koi varieties →</a>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-koi-960.webp" aria-label="The koi book on iPhone Duo: named koi and rare varieties still to arrive" width="960" height="720" data-src="/media/duo-koi-720.mp4"></video>
-    </div>
+  <section class="numbers" aria-label="Koi Garden in numbers">
+    <ul>
+      <li><b data-count="11">11</b><span>koi varieties</span></li>
+      <li><b data-count="3">3</b><span>breathing rhythms</span></li>
+      <li><b data-count="5">5</b><span>soundscapes</span></li>
+      <li><b data-count="0">0</b><span>subscriptions</span></li>
+    </ul>
   </section>
 
-  <section class="feature" id="breathe">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>A ring of light for every breath.</h2>
-        <p class="body">Calm (in 4, out 6), Focus (box breathing) and Sleep (the 4-7-8 method). A wave crosses the water with each breath and a soft cue marks every turn, so you can close your eyes.</p>
-        <a href="/4-7-8-breathing">Try 4-7-8 breathing in your browser →</a>
-        <a href="/box-breathing">Or box breathing, four counts a side →</a>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-breathe-960.webp" aria-label="Guided breathing on iPhone Duo: a ring of light grows and shrinks on the koi pond" width="960" height="720" data-src="/media/duo-breathe-720.mp4"></video>
-    </div>
+  <section class="privacy center">
+    <svg class="rise" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path></svg>
+    <h2 class="rise">Your breath stays<br>on your iPhone.</h2>
+    <p class="rise">The microphone is optional. It listens only for a breath to stir the wind, right on the phone. Nothing is recorded, nothing is sent.</p>
   </section>
 
-  <section class="feature light flip" id="sounds">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>Rain on the pond, then quiet.</h2>
-        <p class="body">Garden, breeze, rustling leaves, birdsong and rain keep playing with the screen locked. Set a sleep timer and the sound and the light fade away together.</p>
-        <a href="/rain-sounds-for-sleep">Listen to rain sounds for sleep, free and without ads →</a>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-sounds-960.webp" aria-label="Sound panel on iPhone Duo: five soundscapes, a desk clock switch and a sleep timer" width="960" height="720" data-src="/media/duo-sounds-720.mp4"></video>
-    </div>
-  </section>
-
-  <section class="feature">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>Fold it halfway. The garden stands, the pond lies flat.</h2>
-        <p class="body">On iPhone Duo the two screens meet at the crease as one courtyard, with a quiet clock in the garden for your desk or nightstand. On any other iPhone the garden fades into the pond on one screen, and the Duo's outer screen shows just the water.</p>
-        <a href="/iphone-duo">How Koi Garden works on iPhone Duo →</a>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-scene-960.webp" aria-label="iPhone Duo half open on a desk: garden and clock on the upper screen, koi pond on the lower screen" width="960" height="720" data-src="/media/duo-scene-720.mp4"></video>
-    </div>
-  </section>
-
-  <section class="closing" id="get">
-    <div class="narrow reveal">
-      <img src="/img/icon-192.webp" alt="Koi Garden app icon" width="96" height="96">
-      <h2>Free, or yours forever.</h2>
-      <p>Free with a small ad beneath the pond. One purchase removes the ad and unlocks every sound, the rare koi and every breathing rhythm. No subscription.</p>
-      <a class="cta" href="https://apps.apple.com/app/id6838545360">Download on the App Store</a>
-    </div>
+  <section class="get center" id="get">
+    <img class="rise" src="/img/icon-192.webp" alt="Koi Garden app icon" width="120" height="120">
+    <h2 class="headline rise">Free, or yours forever.</h2>
+    <p class="rise">Free with a small ad under the pond. One purchase removes it and unlocks every sound, the rare koi and every breathing rhythm. No subscription.</p>
+    <a class="cta big rise" href="https://apps.apple.com/app/id6838545360">Download on the App Store</a>
+    <p class="fine">iPhone and iPhone Duo · iOS 27.1 or later</p>
   </section>
 
   <section class="faq">
-    <div class="narrow">
-      <h2>Questions</h2>
-      <details><summary>Is Koi Garden free?</summary><p>Yes. The free version has the garden sound, up to five koi and short breathing sessions, with a small ad. A one-time purchase removes the ad and unlocks everything else. There is no subscription.</p></details>
-      <details><summary>Does it record my voice?</summary><p>No. The microphone is optional and only listens for your breath to blow the wind in the garden. Sound is analysed on the phone and is never recorded or sent.</p></details>
-      <details><summary>Which iPhones does it run on?</summary><p>Any iPhone with iOS 27.1 or later. It is designed for iPhone Duo held half open, and works on a single screen on every other iPhone.</p></details>
-      <details><summary>Can it play sounds with the screen locked?</summary><p>Yes. The garden, breeze, leaves, birdsong and rain soundscapes keep playing with the screen locked, and a sleep timer fades them out.</p></details>
-    </div>
+    <h2>Questions</h2>
+    <details><summary>Is Koi Garden free?</summary><p>Yes. The free version has the garden sound, up to five koi and short breathing sessions, with a small ad. A one-time purchase removes the ad and unlocks everything else. There is no subscription.</p></details>
+    <details><summary>Does it record my voice?</summary><p>No. The microphone is optional and only listens for your breath to blow the wind in the garden. Sound is analysed on the phone and is never recorded or sent.</p></details>
+    <details><summary>Which iPhones does it run on?</summary><p>Any iPhone with iOS 27.1 or later. It is designed for iPhone Duo held half open, and works on a single screen on every other iPhone.</p></details>
+    <details><summary>Can it play sounds with the screen locked?</summary><p>Yes. The garden, breeze, leaves, birdsong and rain soundscapes keep playing with the screen locked, and a sleep timer fades them out.</p></details>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="gfoot">
+  <div class="in">
     <span>© 2026 Koi Garden</span>
-    <a href="/">Home</a><a href="/iphone-duo">iPhone Duo</a><a href="/breathing-exercises">Breathing exercises</a><a href="/4-7-8-breathing">4-7-8 breathing</a><a href="/box-breathing">Box breathing</a><a href="/rain-sounds-for-sleep">Rain sounds</a><a href="/koi-fish-types">Koi fish types</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    <a href="/iphone-duo">iPhone Duo</a><a href="/breathing-exercises">Breathing exercises</a><a href="/4-7-8-breathing">4-7-8 breathing</a><a href="/box-breathing">Box breathing</a><a href="/rain-sounds-for-sleep">Rain sounds</a><a href="/koi-fish-types">Koi fish types</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
   </div>
 </footer>
-<script src="/site.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>

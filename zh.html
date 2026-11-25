@@ -15,11 +15,11 @@
 <meta property="og:url" content="https://koigarden.app/zh">
 <meta property="og:image" content="https://koigarden.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1210">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/home.css">
 <style>body{line-break:strict;word-break:normal}.hero h1,.feature h2,.closing h2{letter-spacing:0}.hero h1{font-size:clamp(34px,6.4vw,88px)}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -32,114 +32,131 @@
 ]}]}
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">跳到正文</a>
-<nav class="nav" aria-label="主导航">
-  <div class="wrap">
-    <a class="brand" href="/zh"><img src="/img/icon-192.webp" alt="" width="36" height="36">锦鲤庭</a>
-    <a class="link" href="/4-7-8-breathing" hreflang="en">4-7-8 呼吸</a>
-    <a class="link" href="/rain-sounds-for-sleep" hreflang="en">助眠雨声</a>
-    <a class="link lang-link" href="/" hreflang="en" lang="en">English</a>
+<nav class="gnav" aria-label="主导航">
+  <div class="in">
+    <a class="brand" href="/zh"><img src="/img/icon-192.webp" alt="" width="24" height="24">锦鲤庭</a>
+    <a class="l" href="#koi">锦鲤</a>
+    <a class="l" href="#breathe">呼吸</a>
+    <a class="l" href="#sleep">助眠</a>
+    <a class="l" href="#duo">iPhone Duo</a>
+    <a class="l lang" href="/" hreflang="en" lang="en">English</a>
+    <a class="get" href="https://apps.apple.com/app/id6838545360">获取</a>
   </div>
 </nav>
 
 <header class="hero">
-  <picture>
-    <source media="(max-aspect-ratio: 3/4)" srcset="/img/hero-portrait.webp" type="image/webp">
-    <source srcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w" sizes="100vw" type="image/webp">
-    <img class="poster" src="/img/hero-poster.jpg" alt="" width="1280" height="858" fetchpriority="high" decoding="async">
-  </picture>
-  <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" aria-hidden="true" data-src="/media/garden-loop.mp4" data-hero></video>
-  <div class="wrap">
-    <h1><span class="nw">iPhone 上，</span><br><span class="nw">一池会动的锦鲤。</span></h1>
-    <p class="lead">上面是樱花庭院，下面是写实的锦鲤池。轻点水面，喂喂鱼，跟着池水呼吸，听着雨声入睡。</p>
-    <div class="cta-row">
-      <a class="cta" href="https://apps.apple.com/app/id6838545360">在 App Store 下载</a>
-      <span class="small">免费 · iPhone 与 iPhone Duo</span>
-    </div>
+  <div class="media">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="/img/hero-portrait.webp" type="image/webp">
+      <source srcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w" sizes="100vw" type="image/webp">
+      <img src="/img/hero-poster.jpg" alt="" width="1280" height="858" fetchpriority="high" decoding="async">
+    </picture>
+    <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" aria-hidden="true" data-src="/media/garden-loop.mp4" data-hero></video>
+  </div>
+  <div class="shade"></div>
+  <div class="dim"></div>
+  <div class="copy">
+    <p class="name">锦鲤庭</p>
+    <h1><span class="nb">一池会动的</span><span class="nb">锦鲤。</span></h1>
+    <p class="sub">上面是樱花庭院，下面是写实的锦鲤。<br>轻点水面，跟着它呼吸，听着雨声入睡。</p>
+  </div>
+  <div class="act">
+    <a class="cta" href="https://apps.apple.com/app/id6838545360">在 App Store 下载</a>
+    <p class="fine">免费 · iPhone 与 iPhone Duo · iOS 27.1 及以上</p>
   </div>
 </header>
 
 <main id="main">
-  <section class="feature">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>轻轻一点，锦鲤就游过来看。</h2>
-        <p class="body">涟漪散开，水底的石头随光晃动。长按撒一把鱼食，看它们聚过来吃。对着屏幕轻轻吹气，樱花就落进池里。</p>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-touch_zh-960.webp" aria-label="半折的 iPhone Duo 上的锦鲤庭：轻点水面，锦鲤游过来吃食" width="960" height="720" data-src="/media/duo-touch_zh-720.mp4"></video>
+  <section class="statement" aria-label="使用感受">
+    <p data-words>轻轻一点水面，锦鲤就游过来看。长按撒一把鱼食，它们会聚过来。对着屏幕轻轻吹气，樱花就落进池里。每一圈涟漪，都让水底的石头随光晃动。</p>
+  </section>
+
+  <section class="duo center" id="duo">
+    <p class="eyebrow rise">为 iPhone Duo 而做</p>
+    <h2 class="headline rise"><span class="nb">半折，</span><span class="nb">立在桌上。</span></h2>
+    <p class="lead rise">庭院立起来，鱼池平躺在桌面，两块屏在折痕处连成一座庭院。</p>
+    <div class="stage">
+      <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-scene_zh-960.webp" width="960" height="720" data-src="/media/duo-scene_zh-720.mp4" aria-label="半折放在桌上的 iPhone Duo：上屏是樱花庭院，下屏是锦鲤池"></video>
+    </div>
+    <p class="note rise">在其他 iPhone 上，庭院在一块屏里自然过渡进鱼池。</p>
+  </section>
+
+  <section class="koi center" id="koi">
+    <h2 class="headline rise"><span class="nb">十一种锦鲤，</span><br><span class="nb">每一条都</span><span class="nb">由你来起名。</span></h2>
+    <p class="lead rise">每来两天，就有一条新锦鲤游进池里；喂过它们的日子，它们就长大一点。</p>
+    <ul>
+      <li class="rise"><img src="/img/koi/kohaku-420.webp" srcset="/img/koi/kohaku-420.webp 420w, /img/koi/kohaku-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的红白锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">红白</span><span class="d">白底红纹，最经典</span></li>
+      <li class="rise"><img src="/img/koi/ogon-420.webp" srcset="/img/koi/ogon-420.webp 420w, /img/koi/ogon-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的黄金锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">黄金</span><span class="d">通体纯金</span></li>
+      <li class="rise"><img src="/img/koi/showa-420.webp" srcset="/img/koi/showa-420.webp 420w, /img/koi/showa-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的昭和三色锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">昭和三色</span><span class="d">黑、红、白三色</span></li>
+      <li class="rise"><img src="/img/koi/platinum-420.webp" srcset="/img/koi/platinum-420.webp 420w, /img/koi/platinum-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的白金锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">白金</span><span class="d">月光般的银白</span></li>
+      <li class="rise"><img src="/img/koi/yamabuki-420.webp" srcset="/img/koi/yamabuki-420.webp 420w, /img/koi/yamabuki-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的山吹黄金锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">山吹黄金</span><span class="d">棣棠花的柔黄</span></li>
+      <li class="rise"><img src="/img/koi/tancho-420.webp" srcset="/img/koi/tancho-420.webp 420w, /img/koi/tancho-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的丹顶锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">丹顶</span><span class="d">头顶一点红</span></li>
+      <li class="rise"><img src="/img/koi/asagi-420.webp" srcset="/img/koi/asagi-420.webp 420w, /img/koi/asagi-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的浅黄锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">浅黄</span><span class="d">蓝色鳞网</span></li>
+      <li class="rise"><img src="/img/koi/shusui-420.webp" srcset="/img/koi/shusui-420.webp 420w, /img/koi/shusui-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的秋翠锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">秋翠</span><span class="d">一行蓝色镜鳞</span></li>
+      <li class="rise"><img src="/img/koi/chagoi-420.webp" srcset="/img/koi/chagoi-420.webp 420w, /img/koi/chagoi-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的茶鲤锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">茶鲤</span><span class="d">茶褐色</span></li>
+      <li class="rise"><img src="/img/koi/utsuri-420.webp" srcset="/img/koi/utsuri-420.webp 420w, /img/koi/utsuri-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的白写锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">白写</span><span class="d">墨与雪</span></li>
+      <li class="rise"><img src="/img/koi/goshiki-420.webp" srcset="/img/koi/goshiki-420.webp 420w, /img/koi/goshiki-840.webp 840w" sizes="(max-width:734px) 45vw, 270px" alt="俯视的五色锦鲤" width="420" height="185" loading="lazy" decoding="async"><span class="n">五色</span><span class="d">五种颜色</span></li>
+    </ul>
+  </section>
+
+  <section class="calm" id="calm">
+    <h2 class="headline center rise"><span class="nb">三种方式，</span><span class="nb">静下来。</span></h2>
+    <div class="tiles">
+      <article class="tile rise">
+        <div class="t"><p class="k">触摸</p><h3><span class="nb">手指落下，</span><span class="nb">锦鲤就游过来。</span></h3></div>
+        <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/tile-touch.webp" width="560" height="652" data-src="/media/tile-touch.mp4" aria-label="轻点水面泛起涟漪，锦鲤游过来"></video>
+      </article>
+      <article class="tile rise" id="breathe">
+        <div class="t"><p class="k">呼吸</p><h3><span class="nb">4-7-8、方块呼吸，</span><span class="nb">或者平静的吸 4 呼 6。</span></h3></div>
+        <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/tile-breathe_zh.webp" width="560" height="652" data-src="/media/tile-breathe_zh.mp4" aria-label="一圈光在池面上放大缩小，引导每一次呼吸"></video>
+      </article>
+      <article class="tile rise" id="sleep">
+        <div class="t"><p class="k">助眠</p><h3><span class="nb">雨落池塘，</span><span class="nb">然后安静下来。</span></h3></div>
+        <video muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/tile-sounds_zh.webp" width="560" height="652" data-src="/media/tile-sounds_zh.mp4" aria-label="声音面板：庭院、微风、树叶、鸟鸣、雨声，以及睡眠定时"></video>
+      </article>
     </div>
   </section>
 
-  <section class="feature light flip">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>喂过它们的日子，它们就长大一点。</h2>
-        <p class="body">在锦鲤图鉴里给每条鱼起名字。每来两天，就有一条新锦鲤游进池里：从红白、黄金，到稀有的丹顶、浅黄、五色，一共十一种。</p>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-koi_zh-960.webp" aria-label="iPhone Duo 上的锦鲤图鉴：起了名字的锦鲤和还没来的稀有品种" width="960" height="720" data-src="/media/duo-koi_zh-720.mp4"></video>
-    </div>
+  <section class="numbers" aria-label="锦鲤庭的几个数字">
+    <ul>
+      <li><b data-count="11">11</b><span>种锦鲤</span></li>
+      <li><b data-count="3">3</b><span>种呼吸节奏</span></li>
+      <li><b data-count="5">5</b><span>种声音</span></li>
+      <li><b data-count="0">0</b><span>订阅</span></li>
+    </ul>
   </section>
 
-  <section class="feature">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>每一次呼吸，水面上都有一圈光。</h2>
-        <p class="body">平静（吸 4 呼 6）、专注（方块呼吸）、助眠（4-7-8 呼吸法）。每次呼吸都有一道波纹划过池面，每次转换都有轻柔的提示，可以闭着眼睛跟。</p>
-        <a href="/4-7-8-breathing" hreflang="en">在浏览器里试试 4-7-8 呼吸（英文页） →</a>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-breathe_zh-960.webp" aria-label="iPhone Duo 上的呼吸引导：锦鲤池上的一圈光随呼吸变大变小" width="960" height="720" data-src="/media/duo-breathe_zh-720.mp4"></video>
-    </div>
+  <section class="privacy center">
+    <svg class="rise" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path></svg>
+    <h2 class="rise"><span class="nb">你的呼吸，</span><br><span class="nb">只留在你的</span><span class="nb"> iPhone 上。</span></h2>
+    <p class="rise">麦克风是可选的，只用来听你的呼吸让庭院起风，声音只在手机上分析，从不录音、不上传。</p>
   </section>
 
-  <section class="feature light flip">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>雨落池塘，然后安静下来。</h2>
-        <p class="body">庭院、微风、树叶、鸟鸣、雨声，锁屏后也会继续播放。设好睡眠定时，声音和画面会一起慢慢暗下去。</p>
-        <a href="/rain-sounds-for-sleep" hreflang="en">免费、无广告地听助眠雨声（英文页） →</a>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-sounds_zh-960.webp" aria-label="iPhone Duo 上的声音面板：五种环境音、桌面时钟开关和睡眠定时" width="960" height="720" data-src="/media/duo-sounds_zh-720.mp4"></video>
-    </div>
-  </section>
-
-  <section class="feature">
-    <div class="wrap">
-      <div class="copy reveal">
-        <h2>半折立在桌上：庭院立着，鱼池平躺。</h2>
-        <p class="body">在 iPhone Duo 上，两块屏在折痕处连成一座庭院，庭院里还有一枚安静的时钟，适合书桌和床头。其他 iPhone 上，庭院在一块屏里自然过渡进鱼池；Duo 的外屏只显示水面。</p>
-      </div>
-      <video class="device reveal" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="/img/duo-scene_zh-960.webp" aria-label="半折立在桌上的 iPhone Duo：上屏是庭院和时钟，下屏是锦鲤池" width="960" height="720" data-src="/media/duo-scene_zh-720.mp4"></video>
-    </div>
-  </section>
-
-  <section class="closing" id="get">
-    <div class="narrow reveal">
-      <img src="/img/icon-192.webp" alt="锦鲤庭图标" width="96" height="96">
-      <h2>免费，或者永久拥有。</h2>
-      <p>免费使用，鱼池下方有一条小广告。一次购买即可去掉广告，解锁全部声音、稀有锦鲤和全部呼吸节奏，没有订阅。</p>
-      <a class="cta" href="https://apps.apple.com/app/id6838545360">在 App Store 下载</a>
-    </div>
+  <section class="get center" id="get">
+    <img class="rise" src="/img/icon-192.webp" alt="锦鲤庭 App 图标" width="120" height="120">
+    <h2 class="headline rise"><span class="nb">免费，</span><span class="nb">或者永久拥有。</span></h2>
+    <p class="rise">免费使用，鱼池下方有一条小广告。一次购买即可去掉广告，解锁全部声音、稀有锦鲤和全部呼吸节奏，没有订阅。</p>
+    <a class="cta big rise" href="https://apps.apple.com/app/id6838545360">在 App Store 下载</a>
+    <p class="fine">iPhone 与 iPhone Duo · iOS 27.1 及以上</p>
   </section>
 
   <section class="faq">
-    <div class="narrow">
-      <h2>常见问题</h2>
-      <details><summary>锦鲤庭免费吗？</summary><p>免费。免费版有庭院声音、最多五条锦鲤和短时呼吸练习，鱼池下方有一条小广告。一次购买即可去掉广告并解锁全部内容，没有订阅。</p></details>
-      <details><summary>会录我的声音吗？</summary><p>不会。麦克风是可选的，只用来听你的呼吸让庭院起风，声音只在手机上分析，从不录音、不上传。</p></details>
-      <details><summary>哪些 iPhone 能用？</summary><p>iOS 27.1 及以上的 iPhone 都能用。它为半折的 iPhone Duo 设计，在其他 iPhone 上以单屏呈现。</p></details>
-      <details><summary>锁屏后还能播放声音吗？</summary><p>可以。庭院、微风、树叶、鸟鸣、雨声锁屏后会继续播放，睡眠定时会让它们慢慢淡出。</p></details>
-    </div>
+    <h2>常见问题</h2>
+    <details><summary>锦鲤庭免费吗？</summary><p>免费。免费版有庭院声音、最多五条锦鲤和短时呼吸练习，鱼池下方有一条小广告。一次购买即可去掉广告并解锁全部内容，没有订阅。</p></details>
+    <details><summary>会录我的声音吗？</summary><p>不会。麦克风是可选的，只用来听你的呼吸让庭院起风，声音只在手机上分析，从不录音、不上传。</p></details>
+    <details><summary>哪些 iPhone 能用？</summary><p>iOS 27.1 及以上的 iPhone 都能用。它为半折的 iPhone Duo 设计，在其他 iPhone 上以单屏呈现。</p></details>
+    <details><summary>锁屏后还能播放声音吗？</summary><p>可以。庭院、微风、树叶、鸟鸣、雨声锁屏后会继续播放，睡眠定时会让它们慢慢淡出。</p></details>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="gfoot">
+  <div class="in">
     <span>© 2026 锦鲤庭 Koi Garden</span>
-    <a href="/support">支持</a><a href="/privacy">隐私</a><a href="/terms">条款</a>
-    <a href="/" hreflang="en" lang="en">English</a>
+    <a href="/support">支持</a><a href="/privacy">隐私</a><a href="/terms">条款</a><a href="/" hreflang="en" lang="en">English</a>
   </div>
 </footer>
-<script src="/site.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>
