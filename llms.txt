@@ -11,6 +11,7 @@ What the app does:
 
 ## App
 
+- [Koi Garden on the App Store](https://apps.apple.com/app/id6838545360): download (free)
 - [Koi Garden home](https://koigarden.app/): what the app is, screenshots on iPhone Duo, pricing and FAQ
 - [Koi Garden on iPhone Duo](https://koigarden.app/iphone-duo): how each fold works and how it runs on iPhone 18 and other iPhones
 - [中文首页](https://koigarden.app/zh): the home page in Simplified Chinese
