@@ -54,7 +54,7 @@ img,video{display:block;max-width:100%}
 .phone{width:100%;max-width:360px;justify-self:center;border-radius:44px;border:10px solid var(--frame);background:var(--frame)}
 .wide{width:100%;max-width:480px;justify-self:center;border-radius:28px}
 /* Device shots: Apple's iPhone Duo model half folded on a desk, rendered as photos (Tools/duo3d/). */
-.device{width:100%;max-width:560px;height:auto;justify-self:center;border-radius:28px;background:#efe9df}
+.device{width:100%;max-width:680px;height:auto;justify-self:center;border-radius:28px;background:#efe9df}
 .light{background:var(--washi);color:var(--ink-text)}
 .light .eyebrow{color:var(--plum)}
 .light p.body{color:var(--muted-on-washi)}
