@@ -26,7 +26,17 @@
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          if (!video.src) { video.src = video.getAttribute("data-src"); }
+          if (!video.src) {
+            // Large file (data-src-hd) only when the video is drawn wider than the
+            // small one by 1.25x (CSS width x DPR, capped at 2); see home.js.
+            var d = video.dataset, c = navigator.connection;
+            var phone = window.matchMedia && matchMedia("(pointer: coarse)").matches &&
+              Math.min(screen.width, screen.height) < 600;
+            var hd = d.srcHd && !phone && !(c && /(^|-)2g|3g/.test(c.effectiveType || "")) &&
+              video.clientWidth * Math.min(window.devicePixelRatio || 1, 2) > +d.sd * 1.25;
+            if (hd && d.posterHd) video.poster = d.posterHd;
+            video.src = hd ? d.srcHd : d.src;
+          }
           video.play().catch(function () {});
         } else if (video.src) {
           video.pause();

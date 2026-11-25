@@ -105,11 +105,36 @@
 
   // Videos: source on first approach, play only in view; the hero waits for load.
   if (reduce || saveData || !io) return;
+  // Each video has a small file (data-src, data-sd px wide) and a large one
+  // (data-src-hd). The large one is used only when the pixels the video is drawn
+  // at (CSS width x devicePixelRatio, capped at 2) exceed 1.25x the small file's
+  // width and the connection is not reported as slow. Phones stay on the small
+  // files. Portrait screens get the hero's 9:16 crop.
+  var conn = navigator.connection;
+  var slow = conn && /(^|-)2g|3g/.test(conn.effectiveType || "");
+  // Phones (touch, short screen edge under 600 px, in either orientation) always
+  // take the small files: they look sharp there and save mobile data.
+  var phone = window.matchMedia && matchMedia("(pointer: coarse)").matches &&
+    Math.min(screen.width, screen.height) < 600;
+  function pick(video) {
+    var d = video.dataset;
+    // Same test as the hero <picture>'s max-aspect-ratio: 3/4 (inclusive).
+    if (d.srcPortrait && window.innerWidth / vh() <= 0.75) return d.srcPortrait;
+    if (!d.srcHd || slow || phone) return d.src;
+    var w = video.clientWidth;
+    // object-fit: cover on the hero draws it wider than its box on tall windows.
+    if (d.aspect) w = Math.max(w, video.clientHeight * +d.aspect);
+    return w * Math.min(window.devicePixelRatio || 1, 2) > +d.sd * 1.25 ? d.srcHd : d.src;
+  }
   function watch(video) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          if (!video.src) video.src = video.getAttribute("data-src");
+          if (!video.src) {
+            var src = pick(video);
+            if (src === video.dataset.srcHd && video.dataset.posterHd) video.poster = video.dataset.posterHd;
+            video.src = src;
+          }
           var play = video.play();
           if (play && play.catch) play.catch(function () {});
         } else if (video.src) {
