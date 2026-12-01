@@ -1,8 +1,0 @@
-{
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.koigarden.app" }], "destination": "https://koigarden.app/:path*", "permanent": true },
-    { "source": "/:path((?!app-ads\\.txt$).*)", "has": [{ "type": "host", "value": "koigarden.vercel.app" }], "destination": "https://koigarden.app/:path", "permanent": true }
-  ]
-}
